@@ -115,7 +115,7 @@ _以下是来自 [Bitcoin Core][bitcoin core repo]、[Core Lightning][core light
 {% include references.md %}
 {% include linkers/issues.md v=2 issues="36506,36328,36948,35433,3452,3455,5803,5800,5801,5788,5787,5786,5784,5782,11713,11700,11532,11636,11683,11696,7899,2383,2070,2388,2232,2376" %}
 [ap crypto]: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338
-[news434 statement]: /en/newsletters/2026/12/04/#joint-statement-on-post-quantum-signature-prioritization
+[news434 statement]: /zh/newsletters/2026/12/04/#joint-statement-on-post-quantum-signature-prioritization
 [ai statement]: https://www.anthropic.com/news/joint-statement-cryptography
 [chrome p256]: https://blog.google/security/keeping-https-connections-safe-in-chrome/
 [edge p256]: https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/
@@ -170,11 +170,11 @@ _以下是来自 [Bitcoin Core][bitcoin core repo]、[Core Lightning][core light
 [ldk #5784]: https://git.rust-bitcoin.org/lightningdevkit/rust-lightning/pulls/5784
 [ldk #5782]: https://git.rust-bitcoin.org/lightningdevkit/rust-lightning/pulls/5782
 [news431 ldk rc]: /zh/newsletters/2026/11/13/#ldk-v0-3-rc4
-[news434 cln rc3]: /en/newsletters/2026/12/04/#core-lightning-26-12rc3
+[news434 cln rc3]: /zh/newsletters/2026/12/04/#core-lightning-26-12rc3
 [news414 index]: /zh/newsletters/2026/07/17/#bitcoin-core-34897
 [news407 rbf]: /zh/newsletters/2026/05/29/#bitcoin-core-34917
-[news434 eclair]: /en/newsletters/2026/12/04/#eclair-3438
-[news434 ldk fee]: /en/newsletters/2026/12/04/#ldk-5731
+[news434 eclair]: /zh/newsletters/2026/12/04/#eclair-3438
+[news434 ldk fee]: /zh/newsletters/2026/12/04/#ldk-5731
 [news432 ldk id]: /zh/newsletters/2026/11/20/#ldk-5562
 [news431 lnd]: /zh/newsletters/2026/11/13/#lnd-11340
 [news94 payjoin]: /zh/newsletters/2020/04/22/#btcpay-adds-support-for-sending-and-receiving-payjoined-payments
