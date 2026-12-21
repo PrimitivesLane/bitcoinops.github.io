@@ -18,7 +18,7 @@ excerpt: >
 * 一月
   * [BIP3 和 BIP 编辑](#bipprocess)
   * [P2P 功能协商](#featurenegotiation)
-  * [共同签名者参与的保险库和签名策略](#cosigners)
+  * [共同签名者参与的保险柜和签名策略](#cosigners)
   * [支付通道网络理论](#pcntheory)
   * [私密交易广播](#privatebroadcast)
 * 二月
@@ -49,7 +49,7 @@ excerpt: >
   * [跨输入签名聚合](#cisa)
   * [BOLT12 要约](#offers)
 * 八月
-  * [陈旧链尖中继](#staletiprelay)
+  * [陈旧链顶端中继](#staletiprelay)
   * [Bitcoin Core 静态二进制文件](#staticbinaries)
   * [选择性加入式重放保护](#replayprotection)
   * [HWI 进入维护模式](#hwi)
@@ -81,19 +81,19 @@ excerpt: >
 
 {:#bipprocess}
 
-- **<!--bip3-and-bip-editors-->****BIP3 和 BIP 编辑：** [2025 年][yir25 bip3]，人们讨论了如何修订 BIP 流程。今年 1 月，[BIP3][] 正式[启用][news388 bip3]，取代了 BIP2。新流程将 BIP 的状态从九种精简到四种（草案、完成、已部署和已关闭），新增变更日志一节，用来记录 BIP 的重大改动，还取消了评论系统。8 月，Luke Dashjr 的名字从 BIP 编辑名单中[移除][news418 dashjr removal]。11 月，Mark “Murch” Erhardt 以大量投稿积压、等待编辑审核为由，[再次提出][news433 bip editors]调整 BIP 编辑团队的建议。Erhardt 倾向于由三位经常参与工作的编辑组成团队，还表示志愿者可以只任职一段时间。在同一次讨论中，有几个人自荐担任编辑，BIP 编辑 Olaoluwa Osuntokun 则表示打算在年底卸任。
+- **<!--bip3-and-bip-editors-->****BIP3 和 BIP 编辑：** [2025 年][yir25 bip3]，人们讨论了如何修订 BIP 流程。今年 1 月，[BIP3][] 正式[启用][news388 bip3]，取代了 BIP2。新流程将一个 BIP 的状态从九种精简到四种（草案、完成、已部署和已关闭）；增设 “变更日志” 章节，以记录 BIP 的重大改动；还取消了评论系统。8 月，Luke Dashjr 的名字从 BIP 编辑名单中[移除][news418 dashjr removal]。11 月，Mark “Murch” Erhardt 以大量投稿积压、等待编辑审核为由，[再次提出][news433 bip editors]调整 BIP 编辑团队的建议。Erhardt 倾向于由三位经常参与工作的编辑组成团队，还表示志愿者可以只任职一段时间。在同一次讨论中，有几个人自荐担任编辑，BIP 编辑 Olaoluwa Osuntokun 则表示打算在年底卸任。
 
 {:#featurenegotiation}
 
-- **<!--p2p-feature-negotiation-->****P2P 功能协商：** Anthony Towns [提议][news386 feature]在 `version` 和 `verack` 之间发送一条 `feature` P2P 消息，用这一条消息通告并协商可选功能。这样，各个实现就可以扩展 P2P 协议，无需协调升级版本号。这项提案已作为 [BIP434][] 发布，Bitcoin Core 32.1 也已[实现][news410 bip434]，但尚未通告任何功能。[陈旧链尖中继](#staletiprelay)和 Towns 起草的 [BIP333][] 都依赖这一机制。后者[让][news426 aliases]每个对等节点都能为 [v2 P2P 传输协议][topic v2 p2p transport]自行选择单字节的消息类型 ID。
+- **<!--p2p-feature-negotiation-->****P2P 功能协商：** Anthony Towns [提议][news386 feature]在 `version` 和 `verack` 之间发送一条 `feature` P2P 消息，用这一条消息通告并协商可选功能。这样，各个实现就可以扩展 P2P 协议，无需协调升级版本号。这项提案已作为 [BIP434][] 发布，Bitcoin Core 32.1 也已[实现][news410 bip434]，但尚未通告任何功能。“[陈旧链顶端中继](#staletiprelay)” 和 Towns 起草的 [BIP333][] 都依赖这一机制。后者[让][news426 aliases]每个对等节点都能为 [v2 P2P 传输协议][topic v2 p2p transport]自行选择单字节的消息类型 ID。
 
 {:#cosigners}
 
-- **<!--co-signer-vaults-and-policies-->****共同签名者参与的保险库和签名策略：** Johan T. Halseth [发布][news386 vault]了一种类似[保险库][topic vaults]的方案原型。共同签名者使用盲化版的 [MuSig2][topic musig]，以便尽可能少地了解自己所签的内容。在为取款交易签名前，共同签名者要求对方提供零知识证明，证明盲化后的交易设有保险库规定的相对时间锁。Sigbash [宣布][news393 sigbash]推出新版共同签名服务，利用 MuSig2 和零知识证明，在看不到所签交易的情况下执行用户的策略。去年提出的[链码委托][yir25 ccdelegation]方案也已[发布][news392 bip89]为 [BIP89][]。10 月，Luke Carriere [发布][news430 policies]了一份草案，提议将共同签名者执行的策略标准化，让设计各异的钱包与共同签名者能够互操作。
+- **<!--co-signer-vaults-and-policies-->****共同签名者参与的保险柜和签名策略：** Johan T. Halseth [发布][news386 vault]了一种类似[保险柜][topic vaults]（vault）的方案原型。共同签名者使用盲化版的 [MuSig2][topic musig]，以便尽可能少地了解自己所签的内容。在为取款交易签名前，共同签名者要求对方提供零知识证明，证明这笔盲化交易设有保险柜规定的相对时间锁。Sigbash [宣布][news393 sigbash]推出新版共同签名服务，利用 MuSig2 和零知识证明，在看不到所签交易的情况下执行用户的策略。去年提出的[链码委托][yir25 ccdelegation]方案也已[发布][news392 bip89]为 [BIP89][]。10 月，Luke Carriere [发布][news430 policies]了一份草案，提议将共同签名者执行的策略标准化，让设计各异的钱包与共同签名者能够互操作。
 
 {:#pcntheory}
 
-- **<!--payment-channel-network-theory-->****支付通道网络理论：** René Pickhardt [发表][news389 channel theory]了一篇全面研究闪电网络的论文《支付通道网络的数学理论》。Pickhardt 提出了一个几何框架，用来分析闪电网络中可观察到的多种现象（如通道流动性耗尽、资金利用率低）及其相互关系。根据研究结论，Pickhardt 发起了一场讨论，探讨能否将 [Ark 协议][topic ark]更多地用作[通道工厂][topic channel factories]来提高闪电网络的效率，而少用作面向最终用户的支付方案（见[周报 #387][news387 channel factories]）。随后在 8 月，8144225309 发布了 ZmnSCPxj 设计的通道工厂 SuperScalar 的实现（见[周报 #419][news419 superscalar]）。
+- **<!--payment-channel-network-theory-->****支付通道网络理论：** René Pickhardt [发表][news389 channel theory]了一篇全面研究闪电网络的论文《支付通道网络的数学理论》。Pickhardt 提出了一个几何框架，用来分析闪电网络中可观察到的多种现象（如通道流动性耗尽、资金利用率低）及其相互关系。根据研究结论，Pickhardt 发起了一场讨论，探讨能否将 [Ark 协议][topic ark]更多地用作[通道工厂][topic channel factories]（而非用作面向最终用户的支付方案）来提高闪电网络的效率（见[周报 #387][news387 channel factories]）。随后在 8 月，8144225309 发布了 ZmnSCPxj 设计的通道工厂 SuperScalar 的实现（见[周报 #419][news419 superscalar]）。
 
 {:#privatebroadcast}
 
@@ -103,7 +103,7 @@ excerpt: >
 
 {:#hornet}
 
-- **<!--hornet-node-->****Hornet Node：** Toby Sharp [宣布][news391 hornet]为 Hornet Node 开发了一个高度并行的 UTXO 数据库。Hornet Node 是 Sharp 围绕一份可执行的比特币共识规则规范构建的实验性客户端。Sharp 在一台配备 32 核处理器和 128 GB 内存的机器上进行了初步基准测试，Hornet Node 用了 15 分钟重新验证主网区块链，Bitcoin Core 30.0 则用了 167 分钟。两者都跳过了脚本和签名检查。4 月，Sharp [完成][news402 hornet]了除脚本执行以外的区块验证规则规范，脚本执行留待日后处理。当时规范共有 34 条规则，每条都用英语表述，并由一个独立的 C++ 函数检查。2 月尚未公开的代码现已[公布][hornet gh]。Sharp 希望有了完整的规范，最终就能通过[形式化验证](#formalverification)来确认比特币客户端遵守该规范。
+- **<!--hornet-node-->****Hornet Node：** Toby Sharp [宣布][news391 hornet]为 Hornet Node 开发了一个高度并行的 UTXO 数据库。Hornet Node 是 Sharp 围绕比特币共识规则的一份可执行规范而构建的实验性客户端。Sharp 在一台配备 32 核处理器和 128 GB 内存的机器上进行了初步基准测试，Hornet Node 用了 15 分钟重新验证主网区块链，Bitcoin Core 30.0 则用了 167 分钟。两者都跳过了脚本和签名检查。4 月，Sharp [完成][news402 hornet]了除脚本执行以外的区块验证规则规范，脚本执行留待日后处理。当时规范共有 34 条规则，每条都用英语表述，并由一个独立的 C++ 函数检查。2 月尚未公开的代码现已[公布][hornet gh]。Sharp 希望有了完整的规范，最终就能通过[形式化验证](#formalverification)来确认比特币客户端遵守该规范。
 
 {:#opreturnstats}
 
@@ -111,11 +111,11 @@ excerpt: >
 
 {:#dustdisposal}
 
-- **<!--dust-attack-mitigations-->****粉尘攻击的缓解措施：** Bubb1es [提出][news391 dust disposal]了一种处置[粉尘攻击][topic output linking]中收到的 UTXO 的办法。钱包通常会给粉尘输出打上标签或将其锁定，但用密钥恢复钱包时，这些标记可能丢失。Bubb1es 建议创建一笔带有 OP_RETURN 输出的交易，花掉该 UTXO 的全部金额，使其无法再被花费。随后在 5 月，专门为此起草的规范 [BIP451][] 获得合并，为钱包正确处置这类输出规定了标准做法（见[周报 #404][news404 bip451]）。这份 BIP 草案要求，花费粉尘 UTXO 的交易只能有一个金额为零的 OP_RETURN 输出，全部输入金额都用作交易手续费。
+- **<!--dust-attack-mitigations-->****粉尘攻击的缓解措施：** Bubb1es [提出][news391 dust disposal]了一种处置[粉尘攻击][topic output linking]中收到的 UTXO 的办法。钱包通常会给粉尘输出打上标签或将其锁定，但用密钥恢复钱包时，这些标记可能丢失。Bubb1es 建议创建一笔带有 OP_RETURN 输出的交易，花掉该 UTXO 的全部金额（也就无法再意外地花费它）。随后在 5 月，专门为此起草的规范 [BIP451][] 获得合并，为钱包正确处置这类输出规定了标准做法（见[周报 #404][news404 bip451]）。这份 BIP 草案要求，花费粉尘 UTXO 的交易只能有一个金额为零的 OP_RETURN 输出，全部输入金额都用作交易手续费。
 
 {:#descriptors}
 
-- **<!--descriptor-extensions-->****描述符扩展：** 今年有多项扩展[输出描述符][topic descriptors]的提案。Craig Raw [提出][news387 sp desc]了用于[静默支付][topic silent payments]的新顶层描述符表达式 `sp()`，规范见 [BIP392][]。他还在 [BIP393][] 中[提议][news394 annot desc]以注解的形式为描述符添加有用的元数据。Jean Pablo [提议][news419 rawtr]用 `rawtr()` 直接以输出密钥表示 P2TR 输出，规范见 [BIP394][]。NTL [提出][news423 unspend]了一份让 [taproot][topic taproot] 密钥路径无法花费的规范，João Dias 则[提议][news428 hash preim]为 [miniscript][topic miniscript] 中的哈希片段添加一种私有形式。最后，Raw 又[提出][news435 canon]了一份 BIP，定义了一种规范形式，让描述符有确定的写法。
+- **<!--descriptor-extensions-->****描述符扩展：** 今年有多项扩展[输出描述符][topic descriptors]的提案。Craig Raw [提出][news387 sp desc]了用于[静默支付][topic silent payments]的新顶层描述符表达式 `sp()`，规范见 [BIP392][]。他还在 [BIP393][] 中[提议][news394 annot desc]以注解的形式为描述符添加有用的元数据。Jean Pablo [提议][news419 rawtr]用 `rawtr()` 直接以输出密钥表示 P2TR 输出，规范见 [BIP394][]。NTL [提出][news423 unspend]了一份让 [taproot][topic taproot] 密钥路径无法花费的规范，João Dias 则[提议][news428 hash preim]为 [miniscript][topic miniscript] 中的哈希片段添加一种携带原像的格式。最后，Raw 又[提出][news435 canon]了一份 BIP，定义了一种规范形式，让描述符有确定的写法。
 
 <div markdown="1" class="callout" id="vulns">
 
@@ -140,17 +140,17 @@ AI 辅助审查也产生了大量报告。BTCPay Server 2.4.7 [修复][news430 b
 
 从 8 月底到 11 月，陆续有人披露了对等节点使闪电网络节点崩溃的多种方式，其中许多甚至无需建立通道。
 
-- *Core Lightning：* Erick Cestari [介绍][news421 cln]了大量发送 `ping` 消息却从不读取回复的攻击。Bansal [报告][news429 cln]说，两端指定同一节点的通道公告会导致崩溃。随后他又报告了[另一个][news433 cln]由两条通道共用同一 `channel_id` 导致的崩溃问题，Eugene Siegel 发现了其中一种变体。
+- *Core Lightning：* Erick Cestari [介绍][news421 cln]了大量发送 `ping` 消息却从不读取回复的攻击。Bansal [报告][news429 cln]说，如果一条通道公告将同一个节点列为通道的两个端点，就会导致节点崩溃。随后，Bansal 又[报告][news433 cln]了另一个会导致节点崩溃的漏洞，起因是两条通道共用同一个 `channel_id`。Eugene Siegel 发现了这个 ID 冲突漏洞的一种变体，节点会在关闭通道时崩溃。
 
 - *Eclair：* Matt Morehouse [披露][news425 eclair]了两个漏洞。他用自己编写的模糊测试工具 smite 发现了第一个，又让 LLM 在代码库中查找类似问题，发现了第二个。Cestari 还[披露][news427 eclair]了开启通道时的两个漏洞，其中第一个由 Morehouse 用 smite 发现。rorp 则[披露][news432 eclair]了通过 `start_batch` 消息耗尽内存的问题。
 
-另一些闪电网络修复针对的是恶意对等节点或付款人盗取资金的问题。10 月，LDK [修复][news426 ldk]了一个漏洞。对等节点重新连接时可以谎称漏收了一笔承诺交易，进而窃取一笔转发的 [HTLC][topic htlc] 中的资金。Eclair 修复了一个[蹦床支付][topic trampoline payments]漏洞，该漏洞[可能使][news428 trampoline]出站 HTLC 晚于入站 HTLC 到期。Eclair 还修复了一个[拼接][topic splicing]漏洞，节点会依据对等节点提供的未经验证的数据，为无效交易[签名][news428 splice]。同月，攻击者利用了 LNP2PBot 的一个漏洞，随后 [BOLT11][] [更新][news428 bolt11]了规范，要求每张发票有且仅有一个支付哈希。LNP2PBot 的发票解析器和闪电网络节点从同一张发票中选取了不同的哈希，导致机器人把已完成的付款当成尚未支付，让攻击者收到了两笔款项。
+另一些闪电网络修复针对的是恶意对等节点或付款人盗取资金的问题。10 月，LDK [修复][news426 ldk]了一个漏洞：对等节点重新连接时可以谎称漏收了一笔承诺交易，进而窃取一笔转发的 [HTLC][topic htlc] 中的资金。Eclair 修复了一个[蹦床支付][topic trampoline payments]漏洞，该漏洞[可能使][news428 trampoline]出站 HTLC 晚于入站 HTLC 到期。Eclair 还修复了一个[拼接][topic splicing]漏洞，节点会依据对等节点提供的未经验证的数据，为无效交易[签名][news428 splice]。同月，攻击者利用了 LNP2PBot 的一个漏洞，随后 [BOLT11][] [更新][news428 bolt11]了规范，要求每张发票有且仅有一个支付哈希；这是从 LNP2PBot 遭到爆破中获得的教训：LNP2PBot 的发票解析器和闪电网络节点从同一张发票中选取了不同的哈希，导致机器人把已完成的付款当成尚未支付，让攻击者收到了两笔款项。
 
 12 月，[Eclair][news434 eclair] 和 [LDK][news435 ldk] 先后修复了同一种拼接攻击。对等节点可以中止一次拼接，重新协商同一笔交易，之后再广播第一次尝试中已撤销的承诺交易，此时节点已无法领取其中 HTLC 锁定的资金。[Eclair 0.14.9][news435 eclair] 和 [LDK 0.2.9][news435 ldk release] 还各自修复了另一个漏洞，通道对手方可能借此利用已撤销的承诺交易窃取 HTLC 中的资金。
 
-Bitcoin Core 在 10 月和 11 月共发布了七份安全公告。[前三份][news429 core]适用新政策，涉及的漏洞均由 Project Loupe 发现，包括两个耗尽内存的漏洞，以及一个在实践中被认为难以利用的撤销文件溢出漏洞。Antoine Poinsot 随后又[发布][news431 core]了三份公告，涉及在 29.2 和 30.0 版中修复的漏洞。其中一个高危漏洞可能导致矿工在区块重组后无法创建区块模板，另一个会让某些节点赋予所有入站 [Tor][topic anonymity networks] 对等节点白名单权限，还有一个会让对等节点拖延[致密区块][topic compact block relay]的处理。最后，Greg Sanders [披露][news433 orphan]了一个由 Project Loupe 和 stutxo 各自独立报告的漏洞，对等节点可借此让节点暂时停止处理区块和交易。
+Bitcoin Core 在 10 月和 11 月共发布了七份安全公告。[前三份][news429 core]适用新政策，涉及的漏洞均由 Project Loupe 发现，包括两个耗尽内存的漏洞，以及一个在实践中被认为难以利用的撤销文件（undo file）溢出漏洞。Antoine Poinsot 随后又[发布][news431 core]了三份公告，涉及在 29.2 和 30.0 版中修复的漏洞。其中一个高危漏洞可能导致矿工在区块重组后无法创建区块模板，另一个会让某些节点赋予所有入站 [Tor][topic anonymity networks] 对等节点白名单权限，还有一个会让对等节点拖延[致密区块][topic compact block relay]的处理。最后，Greg Sanders [披露][news433 orphan]了一个由 Project Loupe 和 stutxo 各自独立报告的漏洞，对等节点可借此让节点暂时停止处理区块和交易。
 
-10 月底，LND 通过默认禁用多路径 TCP 监听器，[缓解][news430 lnd]了一个 Linux 内核漏洞的影响。已演示的远程攻击需要用到这种监听器。节点运营者仍需使用已打补丁的内核。
+10 月底，LND 通过默认禁用多路径 TCP 监听器，[缓解][news430 lnd]了一个 Linux 内核漏洞的影响。已证实的远程攻击需要用到这种监听器。节点运营者仍需使用已打补丁的内核。
 
 </div>
 
@@ -175,7 +175,7 @@ Bitcoin Core 在 10 月和 11 月共发布了七份安全公告。[前三份][ne
 
 [静默支付][topic silent payments]由 [BIP352][] 规定，收款人可以公布一个可重复使用的地址，外人却无法在链上把付给该地址的各笔款项关联起来。此前已有几款钱包能向这类地址付款。2026 年，新规范、一个 libsecp256k1 模块和速度更快的扫描服务器着手解决更棘手的收款问题。为了找出付给自己的款项，收款人必须检查每一笔符合条件的交易。
 
-BIP352 本身有一处协议变更。2 月，Sebastian Falbesoner [介绍][news392 kmax]说，如果一个区块中满是付给同一收款人的输出，该收款人可能要花几分钟才能扫完。现在，这份 BIP 将一笔交易中每个收款人组的输出数量[限制][news395 kmax]为 2,323 个，也就是一笔标准交易能容纳的 taproot 输出的最大数量。这样一来，即使在最坏的情况下，扫描也只需几十秒。这项限制在理论上与早期版本不兼容，但预计不会影响任何现有钱包。BIP 现在还[提醒][news400 filter]钱包，即便发现了决定忽略的输出（如粉尘），也要继续扫描，否则可能漏掉同一笔交易中靠后的输出。
+BIP352 本身有一处协议变更。2 月，Sebastian Falbesoner [介绍][news392 kmax]说，如果一个区块中满是付给同一收款人的输出，该收款人可能要花几分钟才能扫完。现在，这份 BIP 将一笔交易中每个收款人组的输出数量[限制][news395 kmax]为 2,323 个，也就是一笔标准交易能容纳的 taproot 输出的最大数量。这样一来，即使在最坏的情况下，扫描也只需几十秒。这项限制在理论上与早期版本不兼容，但预计不会影响任何现有钱包。BIP 现在还[提醒][news400 filter]，即便发现了决定忽略的输出（如粉尘），钱包实现也要继续扫描，否则可能漏掉同一笔交易中靠后的输出。
 
 三份新 BIP 涉及钱包备份和花费。Craig Raw 的 [BIP392][news396 descriptor] 定义了 `sp()` [描述符][topic descriptors]，他的 [BIP393][news400 annotations] 则让任何描述符都能携带恢复提示，例如应从哪个区块高度开始扫描。nymius 的 [BIP376][news401 psbt] 增加了花费静默支付输出所需的 [PSBT][topic psbt] 字段，与 [BIP375][] 中用于创建这类输出的字段相配合。
 
@@ -287,7 +287,7 @@ BIP352 本身有一处协议变更。2 月，Sebastian Falbesoner [介绍][news3
 
 - *<!--transaction-templates-->交易模板：* `OP_TEMPLATEHASH` 已作为 [BIP446][] 草案[发布][news397 bip448]，一同发布的还有 [BIP448][]，将它与 `OP_CHECKSIGFROMSTACK`（[CSFS][topic op_checksigfromstack]）和 `OP_INTERNALKEY` 捆绑在一起。Antoine Poinsot [介绍][news395 tooling]了让 [miniscript][topic miniscript] 和 [PSBT][topic psbt] 支持这组操作码的初步工作，Bitcoin Inquisition 则在 signet 上[激活][news415 inquisition]了 `OP_TEMPLATEHASH`。Greg Sanders 把 [LN-Symmetry][topic eltoo] 的概念验证[迁移][news390 symmetry]到了这组操作码上。AaronZhang 在 signet 上[运行][news434 symmetry]了一条用于演示的 LN-Symmetry 通道，用较新的状态替换了故意发布的旧状态。Steven Roose [演示][news419 ark]了一种使用该操作码的 [Ark](#ark) 实现。
 
-  Ademan [发布][news408 vault]了一个只用 `OP_CHECKTEMPLATEVERIFY`（[CTV][topic op_checktemplateverify]）构建的[保险库][topic vaults]，Lillian Wang 则[比较][news425 vaults]了几种限制条款提案下构建保险库的方式。John Law [介绍][news425 depots]了资金库（depot）方案，让许多用户的闪电网络通道共用一个输出，并把每笔小额索取权换成一次获得大额款项的机会。资金库需要同时使用 CTV 和 CSFS。
+  Ademan [发布][news408 vault]了一个只用 `OP_CHECKTEMPLATEVERIFY`（[CTV][topic op_checktemplateverify]）构建的[保险柜][topic vaults]，Lillian Wang 则[比较][news425 vaults]了几种限制条款提案下构建保险柜的方式。John Law [介绍][news425 depots]了资金库（depot）方案，让许多用户的闪电网络通道共用一个输出，并把每笔小额索取权换成一次获得大额款项的机会。资金库需要同时使用 CTV 和 CSFS。
 
 - *<!--other-opcode-proposals-->其他操作码提案：* 已发布 BIP 草案的操作码还有 [`OP_TXHASH`][news390 txhash]（BIP346）、[`OP_PAIRCOMMIT`][news395 paircommit]（BIP442）和 [`OP_TWEAKADD`][news407 tweakadd]（BIP449）。billymcbip [提议][news386 cc]用 `OP_CHECKCONSOLIDATION` 降低合并具有相同 `scriptPubKey` 的输出的开销。
 
@@ -317,7 +317,7 @@ BIP352 本身有一处协议变更。2 月，Sebastian Falbesoner [介绍][news3
 
 {:#staletiprelay}
 
-- **<!--stale-tip-relay-->****陈旧链尖中继：** Ram 和 w0xlt [提议][news417 staletip]引入一条可选择启用的 `staletip` P2P 消息，通过 [BIP434](#featurenegotiation) 协商，用于通告近期的陈旧链尖。陈旧区块率能[反映][yir25 stalerates]区块的传播情况，但很难测量，因为一旦竞争区块胜出，节点就会停止中继落败的区块。每条通告都携带陈旧分支的区块头，并指明发送方是否愿意提供区块数据。该提案已[发布][news423 staletip]为 [BIP332][] 草案。Antoine Poinsot [建议][news432 staletip]起初只中继区块头，因为中继区块数据可能改变挖矿激励。Poinsot 和这份 BIP 的共同作者 Anthony Towns 都预计影响很小。
+- **<!--stale-tip-relay-->****陈旧链顶端中继：** Ram 和 w0xlt [提议][news417 staletip]引入一条可选择启用的 `staletip` P2P 消息，通过 [BIP434](#featurenegotiation) 协商，用于通告近期的陈旧链顶端。陈旧区块率能[反映][yir25 stalerates]区块的传播情况，但很难测量，因为一旦竞争区块胜出，节点就会停止中继落败的区块。每条通告都携带陈旧分支的区块头，并指明发送方是否愿意提供区块数据。该提案已[发布][news423 staletip]为 [BIP332][] 草案。Antoine Poinsot [建议][news432 staletip]起初只中继区块头，因为中继区块数据可能改变挖矿激励。Poinsot 和这份 BIP 的共同作者 Anthony Towns 都预计影响很小。
 
 {:#staticbinaries}
 
