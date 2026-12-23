@@ -197,15 +197,15 @@ BIP352 本身有一处协议变更。2 月，Sebastian Falbesoner [介绍][news3
 
 {:#payjoinadoption}
 
-- **<!--payjoin-->****Payjoin：** Armin Sabouri [分析][news399 payjoin]了花费者和收款人的钱包之间的差异如何让观察者按归属划分一笔 [payjoin][topic payjoin] 交易的输入和输出，甚至可能推算出支付金额。协议的异步版本 [BIP77][] 已[更新][news409 bip77]，规定收款人应如何回复仅支持原版 [BIP78][] 的花费者。Payjoin Dev Kit [发布][news419 pdk]了首个稳定版，同时支持两种协议。Bull Bitcoin 则将 payjoin [设为][news432 bull]通过其移动钱包下达交易所订单时的默认支付方式。BTCPay Server 以可能重复付款以及钱包正转向 BIP77 为由，[移除][news435 btcpay]了对 BIP78 的支持。
+- **<!--payjoin-->****Payjoin：** Armin Sabouri [分析][news399 payjoin]了花费者和收款人的钱包实现之间的差异如何能让观察者区分一笔 [payjoin][topic payjoin] 交易的输入和输出的归属，甚至可能推算出支付金额。Payjoin 协议的异步版本 [BIP77][] 已[更新][news409 bip77]，规定了收款人应如何回复仅支持原版 [BIP78][] 的花费者。Payjoin Dev Kit [发布][news419 pdk]了首个稳定版，同时支持两种协议。Bull Bitcoin 则将 payjoin [设为][news432 bull]通过其移动钱包下达交易所订单时的默认支付方式。BTCPay Server 以可能重复付款以及钱包正转向 BIP77 为由，[移除][news435 btcpay]了对 BIP78 的支持。
 
 {:#lnjamming}
 
-- **<!--onion-message-and-channel-jamming-->****onion 消息阻塞和通道阻塞：** 4 月，Erick Cestari [介绍][news402 jamming]了攻击者如何阻塞节点免费中继的 [onion 消息][topic onion messages]。攻击者向网络灌入大量消息，直到对等节点达到速率上限，开始丢弃正常消息。Cestari 考察了四种缓解办法，从预付手续费到沿垃圾消息的传播路径向源头追溯并限速。闪电网络规范后来为只接收通道对手方发来的 onion 消息的节点[新增][news416 bit]了一个功能位。针对[通道阻塞][topic channel jamming attacks]，LND [实现][news428 lnd]了去年做过[模拟][yir25 channeljamming]的声誉方案的实验版本，目前只记录日志。Antoine Riard 则[提出][news418 cmtc]了一种按支付滞留时长收取手续费的合约。
+- **<!--onion-message-and-channel-jamming-->****onion 消息阻塞和通道阻塞：** 4 月，Erick Cestari [介绍][news402 jamming]了攻击者如何阻塞节点免费中继的 [onion 消息][topic onion messages]。攻击者向网络灌入大量消息，直到对等节点达到速率上限，开始丢弃正常消息。Cestari 考察了四种缓解办法，从预付手续费到沿垃圾消息的传播路径向源头追溯并限速。闪电网络规范后来[新增][news416 bit]了一个公示特性比特，让节点可以通告自己只接收通道对手方发来的 onion 消息。针对[通道阻塞][topic channel jamming attacks]，LND [实现][news428 lnd]了去年做过[模拟][yir25 channeljamming]的声誉方案的实验版本，目前只记录日志。Antoine Riard 则[提出][news418 cmtc]了一种按支付滞留时长收取手续费的合约。
 
 {:#clustermempool}
 
-- **<!--cluster-mempool-->****族群交易池：** 4 月，Bitcoin Core 31.0 也正式[发布][news402 core31]，采用了[族群交易池][topic cluster mempool]设计，其实现已于[去年][yir25 clustermempool]完成。该版本取消了祖先和后代数量等限制，改为对每个由相互关联的交易组成的族群施加限制，默认上限为 64 笔交易和 101,000 虚拟字节。它还移除了 [CPFP 例外规则][topic cpfp carve out]，只接受能改善交易池费率图的替换交易。即使父交易支付的费率低于最低中继费率，也可以通过一父一子交易包中继来转发，该版本将这项支持[扩展][news386 1p1c]到了非 [TRUC][topic v3 transaction relay] 交易。每个族群都用 Pieter Wuille 的[生成森林线性化][news386 sfl]算法排序，并用[开销模型][news395 cost]限制占用的 CPU 时间。在 Bitcoin Core 32.1 中，Anthony Towns 用全局限制[取代][news418 ratelimit]了按对等节点分别施加的交易通告速率限制，积压的通告按族群交易池的规则排序。Abubakar Sadiq Ismail 则[新增][news420 estimator]了一个基于交易池的手续费估算器，它使用分块（chunk）费率，默认只能下调已有的估算值。
+- **<!--cluster-mempool-->****族群交易池：** 4 月，Bitcoin Core 31.0 也正式[发布][news402 core31]，采用了[族群交易池][topic cluster mempool]设计，其实现已于[去年][yir25 clustermempool]完成。该版本取消了祖先和后代数量等限制，改为对每个由相互关联的交易组成的族群施加限制，默认上限为 64 笔交易和 101,000 虚拟字节。它还移除了 [CPFP 例外规则][topic cpfp carve out]，只接受能改善交易池费率图的替换交易，并将一父一子交易包中继对费率低于最低中继费率的父交易的支持[扩展][news386 1p1c]到了非 [TRUC][topic v3 transaction relay] 交易。每个族群都用 Pieter Wuille 的[生成森林线性化][news386 sfl]算法排序，并用[开销模型][news395 cost]限制占用的 CPU 时间。在 Bitcoin Core 32.1 中，Anthony Towns 用全局限制[取代][news418 ratelimit]了按对等节点分别施加的交易通告速率限制，积压的通告按族群交易池的规则排序。Abubakar Sadiq Ismail 则[新增][news420 estimator]了一个基于交易池的手续费估算器，它使用分块（chunk）费率，默认只能下调已有的估算值。
 
 {:#kofnln}
 
@@ -213,7 +213,7 @@ BIP352 本身有一处协议变更。2 月，Sebastian Falbesoner [介绍][news3
 
 {:#kernelapi}
 
-- **<!--bitcoin-kernel-c-api-->****Bitcoin Kernel C API：** 自 [2025 年][yir2025 c api]引入 `bitcoinkernel` API 以来，该库又增添了多项功能。一个 PR [加入][news390 header api]了操作和验证区块头的方法，后续 PR 又[扩展][news401 header ser]了 API，支持区块头序列化。开发者[新增][news398 timelock api]了访问[时间锁][topic timelocks]字段的接口，以及对[区块][news400 cont free blocks]和[交易][news404 cont free trans]进行无上下文检查的接口。扩展后的 API 还支持[按区块高度获取祖先区块][news403 ancestor]，并提供每个交易输入的[见证栈和 `scriptSig`][news414 witness]。其中，[Floresta 0.9.0][news401 floresta] 用 Bitcoin Kernel 取代了 libbitcoinconsensus，脚本验证速度达到了原来的约 15 倍。
+- **<!--bitcoin-kernel-c-api-->****Bitcoin Kernel C API：** 自 [2025 年][yir2025 c api]引入 `bitcoinkernel` API 以来，该库又增添了多项功能。一个 PR [加入][news390 header api]了操作和验证区块头的方法，后续 PR 又[扩展][news401 header ser]了 API，支持区块头序列化。开发者[新增][news398 timelock api]了访问[时间锁][topic timelocks]字段的接口，以及对[区块][news400 cont free blocks]和[交易][news404 cont free trans]进行无上下文检查的接口。扩展后的 API 还支持[按区块高度获取祖先区块][news403 ancestor]，并提供每个交易输入的[见证栈和 `scriptSig`][news414 witness]。值得一提的是，[Floresta 0.9.0][news401 floresta] 用 Bitcoin Kernel 取代了 libbitcoinconsensus，脚本验证速度达到了原来的约 15 倍。
 
 ## 五月
 
@@ -246,7 +246,7 @@ BIP352 本身有一处协议变更。2 月，Sebastian Falbesoner [介绍][news3
 
 - *<!--signature-schemes-->签名方案：* 许多工作都集中在基于哈希的签名上，其安全性仅依赖于 SHA256 这样的哈希函数。Mikhail Kudinov 和 Jonas Nick 于去年底发表的[评估报告][news386 hash]找到了缩小这类签名的办法，但没有找到从父公钥高效派生子公钥的办法，也没有找到实用的多重签名或门限签名方案。体积最小的几种基于哈希的签名都是有状态的。如果签名者丢失了状态（例如从备份恢复时），就可能重复使用一次性密钥，让观察者有机会伪造签名。Nick 的 [SHRINCS][news391 shrincs] 在正常情况下采用有状态签名，当状态可能丢失时则退回到体积较大的无状态签名。其 [BIP 草案][news421 shrincs]（后来编号为 BIP363）规定，有状态签名最小为 548 字节，备用的无状态签名为 5,777 字节，相比之下，schnorr 签名仅为 64 字节。SHRINCS 也有了一个[代码库][news419 libshrincs]，其中的一次性签名组件附有经过机器检查的证明。此外，还有了首份[安全性分析][news434 shrincs]。[SHRIMPS][news399 shrimps] 是一种相关设计，用于在多台设备上使用同一把密钥的情形。
 
-  Conduition [报告][news391 slhdsa]说，经过优化后，基于哈希的 SLH-DSA 签名验证在有负载时的性能与单线程 schnorr 签名验证大致相当。开发者们将基于哈希的方案与 [Falcon][news391 falcon] 等签名更小的基于格的方案做了[比较][news412 lattice]。Conduition [撰文][news399 isogeny]指出，基于同源映射的方案签名更小，还可能保留 BIP32 式的密钥派生。Pieter Wuille [介绍][news412 bop2]的 BoP-2 将 schnorr 与一种后量子方案结合起来，使得即便有人攻破其中一种，也无法篡改组合签名。比特币脚本将栈元素的大小限制在 520 字节以内，连最小的 SHRINCS 签名也超过了这一上限。Conduition [列出][news434 stack]了处理超限签名的几种办法。为了抵消签名体积增大的影响，remix7531 对将多次签名验证聚合为一份 STARK 证明的做法进行了[基准测试][news412 stark]，Conduition 则[概述][news425 snark]了如何将一个区块中的后量子签名压缩为一份 SNARK。Conduition 还[设计][news403 hd]了类似 BIP32 的钱包，在派生 secp256k1 密钥的同时派生备用的 SPHINCS 密钥。
+  Conduition [报告][news391 slhdsa]说，在负载测试中，经过优化的 SLH-DSA 签名验证与单线程 schnorr 签名验证的性能大致相当。开发者们将基于哈希的方案与 [Falcon][news391 falcon] 等签名更小的基于格的方案做了[比较][news412 lattice]。Conduition [撰文][news399 isogeny]指出，基于同源映射的方案签名更小，还可能保留 BIP32 式的密钥派生。Pieter Wuille [介绍][news412 bop2]的 BoP-2 将 schnorr 与一种后量子方案结合起来，使得即便有人攻破其中一种，也无法篡改组合签名。比特币脚本（Script）将栈元素的大小限制在 520 字节以内，连最小的 SHRINCS 签名也超过了这一上限。Conduition [列出][news434 stack]了处理超限签名的几种办法。为了抵消签名体积增大的影响，remix7531 对将多次签名验证聚合为一份 STARK 证明的做法进行了[基准测试][news412 stark]，Conduition 则[概述][news425 snark]了如何将一个区块中的后量子签名压缩为一份 SNARK。Conduition 还[设计][news403 hd]了类似 BIP32 的钱包，在派生 secp256k1 密钥的同时派生备用的 SPHINCS 密钥。
 
 - *<!--output-types-->输出类型：* 已[发布][news393 p2mr]的 [BIP360][] 规定了支付到默克尔根（P2MR）这种输出类型，类似于去掉密钥路径花费的 taproot。P2MR 输出只承诺脚本树的默克尔根，不承诺公钥，因此输出本身不会泄露公钥。要保护花费时公开的密钥，仍需要后量子签名方案。Ethan Heilman [提议][news395 agility]在 P2MR 脚本中加入一种开销较大的备用签名算法，以防主算法被攻破。Wuille [回应][news395 limits]说，比特币整体的安全性依赖于每一种大规模采用的签名方案，所以要迁移到新方案，最终就需要禁用旧方案。Antoine Poinsot [主张][news403 pqout]引入一种简单的后量子输出类型，让用户无需等到就是否禁用易受量子攻击的花费作出决定，就能开始迁移。
 
@@ -281,7 +281,7 @@ BIP352 本身有一处协议变更。2 月，Sebastian Falbesoner [介绍][news3
 
 本节回顾今年的共识变更提案。后量子提案见[量子计算专题](#quantum)，跨输入签名聚合则有[专文介绍](#cisa)。
 
-- *<!--consensus-cleanup-->共识清理：* [共识清理][topic consensus cleanup]提案（[BIP54][]）已在 Bitcoin Inquisition 中[实现][news392 inquisition]，[testnet5](#bip95) 也从区块 1 开始执行。Antoine Poinsot 在 [signet][topic signet] 上[演示][news403 slow]了它能防范的那类验证起来十分耗时的区块。Bitcoin Core 的区块模板现在[遵守][news422 template]该提案的两条时间戳规则，libbitcoin 则[实现][news434 bip54]了全套规则。
+- *<!--consensus-cleanup-->共识清理：* [共识清理][topic consensus cleanup]提案（[BIP54][]）已在 Bitcoin Inquisition 中[实现][news392 inquisition]，[testnet5](#bip95) 也从区块 1 开始执行这一系列规则。Antoine Poinsot 在 [signet][topic signet] 上[演示][news403 slow]了它能防范的那类验证起来十分耗时的区块。Bitcoin Core 的区块模板现在[遵守][news422 template]该提案的两条时间戳规则，libbitcoin 则[实现][news434 bip54]了全套规则。
 
   围绕两条规则的讨论仍在[继续][news391 bip54]。一条规定 coinbase 交易的 `nLockTime` 必须设为区块高度减一，有人担心这会占用矿工潜在的 nonce 空间。另一条规定剥离见证后大小恰好为 64 字节的交易无效。Jeremy Rubin [介绍][news408 64byte]了这类交易可能的用途，并[提议][news412 merkle]改为采用另一条规则。如果区块默克尔树中某个内部节点的原像可以解析成这样一笔交易，该区块就无效。几位回复者更赞成 BIP54 较简单的规则，BIP54 也[更新][news414 rationale]了设计理由，介绍这一替代方案。Josh Doman [询问][news386 relax]是否应放宽 BIP54 的时间戳规则，以便通过软分叉解决区块时间戳在 2106 年溢出的问题。
 
@@ -293,9 +293,9 @@ BIP352 本身有一处协议变更。2 月，Sebastian Falbesoner [介绍][news3
 
 - *<!--script-restoration-->脚本恢复：* 限制脚本验证开销的 varops 预算，以及重新启用 2010 年禁用的操作码的 [tapscript][topic tapscript] 版本，已分别[发布][news400 gsr]为 [BIP440][] 和 [BIP441][] 草案。11 月，Julian Moik 和 Rusty Russell [发帖][news434 gsr]概述了目前规定这一 tapscript 版本的五份文档，其中还加入了内省操作码 `OP_TX`、CSFS、`OP_TWEAKADD` 和可复用的宏。两人提议通过一次软分叉同时激活这五份文档中的变更。
 
-- *<!--embedded-data-->嵌入数据：* [BIP110][] [发布][news392 bip110]时提议对某些在交易中携带数据的技术施加为期一年的限制。8 月，执行这项提案的节点分叉到一条随后停止出块的链上，之后该提案被[标记][news418 bip110]为“已关闭”。MrHash [起草][news417 segdata]了隔离数据（Segregated Data）方案，在区块中划出一块可修剪的区域，用来存放任意数据。
+- *<!--embedded-data-->嵌入数据：* [BIP110][] [发布][news392 bip110]时提议对某些在交易中携带数据的技术施加为期一年的限制。8 月，执行这项提案的节点分叉到另一条链上，这条链随后停止了出块。此后，该提案被[标记][news418 bip110]为“已关闭”。MrHash [起草][news417 segdata]了隔离数据（Segregated Data）方案，在区块中划出一块可修剪的区域，用来存放任意数据。
 
-- *<!--other-proposals-->其他提案：* Asher Haim [敦促][news386 2106]开发者做好准备，在区块时间戳于 2106 年溢出前将其从 32 位迁移到 64 位。Josh Doman [提议][news417 expiry]，如果父交易确认得太晚，就让花费它的交易过期，这样可以避免早期交易过期提案中的[免费中继][topic free relay]问题。Ori Newman [认为][news430 bip300]，在[驱动链][topic sidechains]提案（BIP300）下，掌握 26% 算力的矿工可以无限期地审查一笔取款。
+- *<!--other-proposals-->其他提案：* Asher Haim [敦促][news386 2106]开发者做好准备，在区块时间戳于 2106 年溢出前将其从 32 位迁移到 64 位。Josh Doman [提议][news417 expiry]，如果父交易确认得太晚，就让花费它的交易过期，这样可以避免早期交易过期提案中的[免费中继][topic free relay]问题。Ori Newman [认为][news430 bip300]，在 “[drivechain][topic sidechains]” 提案（BIP300）下，掌握 26% 算力的矿工可以无限期地审查一笔取款。
 
 </div>
 
@@ -321,7 +321,7 @@ BIP352 本身有一处协议变更。2 月，Sebastian Falbesoner [介绍][news3
 
 {:#staticbinaries}
 
-- **<!--static-bitcoin-core-binaries-->****Bitcoin Core 静态二进制文件：** 8 月，Michael Ford（fanquake）[宣布][news418 static bin]提供 Bitcoin Core 在 Linux 上的静态发行版二进制文件供测试。这些文件使用现有的 [Guix 基础设施][topic reproducible builds]构建，消除了最后几项运行时依赖。目前发布的 Linux 二进制文件会从用户的操作系统加载 C 库（glibc），因此只能在装有兼容版本的系统上运行。这样还会执行一些二进制文件之外的代码，超出了用户通过可复现构建能够验证的范围。Ford 发布了 `bitcoind` 和其他命令行工具的测试版二进制文件。这项工作始于 2022 年，需要对外部依赖做几处改动，涉及 GCC 编译器和 glibc 本身等。
+- **<!--static-bitcoin-core-binaries-->****Bitcoin Core 静态二进制文件：** 8 月，Michael Ford（fanquake）[宣布][news418 static bin]提供 Bitcoin Core 在 Linux 上的静态发布版二进制文件供测试。这些文件使用现有的 [Guix 基础设施][topic reproducible builds]构建，消除了最后几项运行时依赖。Bitcoin Core 目前的 Linux 发布版二进制文件会从用户的操作系统动态加载 C 库（glibc），因此只能在装有兼容版本的系统上运行。这样还会执行一些二进制文件之外的代码，超出了用户通过可复现构建能够验证的范围。Ford 发布了 `bitcoind` 和其他命令行工具的测试版二进制文件。这项工作始于 2022 年，需要对外部依赖做几处改动，涉及 GCC 编译器和 glibc 本身等。
 
 {:#replayprotection}
 
@@ -336,13 +336,13 @@ BIP352 本身有一处协议变更。2 月，Sebastian Falbesoner [介绍][news3
 ## 2026 年度总结：Ark
 {:#summary-2026-ark}
 
-[Ark][topic ark] 协议让许多用户通过服务器协调的预签名交易树共享链上输出。每个用户的份额称为虚拟 UTXO（VTXO），既可以在服务器的配合下链下转移，也可以不经服务器配合直接在链上取回。
+[Ark][topic ark] 协议让许多用户通过服务器协调的预签名交易树共享链上输出。每个用户的份额称为 “虚拟 UTXO（VTXO）”，既可以在服务器的配合下链下转移，也可以不经服务器配合直接在链上取回。
 
 1 月，Second 的 Bark 实现[转向][news393 hark]了哈希锁 Ark（hArk）。在某一轮次中离线的用户可以委托一组共同签名者为自己的新 VTXO 签名，前提是相信他们不会全体串通。继另一个实现 Arkade 于去年[上线][news381 arkade]后，Second 于 6 月在主网上[开放][news410 bark]了一台公共 Bark 服务器。7 月，Lightning Labs 在测试网络上[发布][news415 wavelength]了支付工具包 Wavelength 的 alpha 版，它使用类似 Ark 的结算层。10 月，Lightning Labs 在主网上向所有人[开放][news432 wavelength]了该工具包。新钱包 [Arké][news410 arke] 和 [Noah][news410 noah] 都基于 Bark 构建，[Ibis Wallet][news428 ibis] 也借助 Bark 增加了对 Ark 的支持，Alby Hub 则[推出][news410 alby]了实验性 Ark 后端。由于各个实现构造 VTXO 的方式不同，Jgmcalpine [提出][news395 vpack]了通用格式和验证器 V-PACK，希望让硬件签名设备能够检查 VTXO 的单方面退出路径。
 
 René Pickhardt [提出疑问][news387 channel factories]，Ark 的最佳用途会不会是充当闪电网络[通道工厂][topic channel factories]，在交易树中批量处理通道开启、关闭和[拼接][topic splicing]，以占用额外流动性为代价来降低链上开销。Greg Sanders 回复说，hArk 可以用来将通道状态从一棵树移到下一棵树。
 
-Second [撰文][hark explained]指出，大多数[限制条款][topic covenants]提案都能让它无需预签名交易就能强制执行 Ark 的树结构，这样在轮次中离线的用户也就不需要共同签名者了。Steven Roose 在 signet 上[演示][news419 ark]了使用 `OP_TEMPLATEHASH` 的 Bark（见[软分叉提案专题](#softforks)）。Ademan [介绍][news421 bond]了一种保证金，只要能证明 Ark 服务器将同一个预分配的 VTXO 指派给了多条[即时通道][topic jit channels]，就可以罚没这笔保证金。这种设计需要 `OP_CHECKSIGFROMSTACK` 和 `OP_TEMPLATEHASH` 这样的模板操作码。在关于[矿池奖励支付](#miningpayouts)的讨论中，Roose [写道][news432 payouts]，有了限制条款，coinbase 交易输出就可以承诺一棵 Ark 交易树，向使用同一个 Ark 服务器的所有矿工付款。
+Second [撰文][hark explained]指出，采用大多数[限制条款][topic covenants]提案后，Ark 就能在无需预签名交易的情况下强制执行其交易树结构。这样，在轮次期间离线的用户也就不需要共同签名者了。Steven Roose 在 signet 上[演示][news419 ark]了使用 `OP_TEMPLATEHASH` 的 Bark（见[软分叉提案专题](#softforks)）。Ademan [介绍][news421 bond]了一种保证金，只要能证明 Ark 服务器将同一个预分配的 VTXO 指派给了多条[即时通道][topic jit channels]，就可以罚没这笔保证金。这种设计需要 `OP_CHECKSIGFROMSTACK` 和 `OP_TEMPLATEHASH` 这样的模板操作码。在关于[矿池奖励支付](#miningpayouts)的讨论中，Roose [写道][news432 payouts]，有了限制条款，coinbase 交易输出就可以承诺一棵 Ark 交易树，向使用同一个 Ark 服务器的所有矿工付款。
 
 </div>
 
